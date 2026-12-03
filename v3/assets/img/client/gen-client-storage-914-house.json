@@ -1,0 +1,10 @@
+{
+  "file": "gen-client-storage-914-house.jpg",
+  "source": "Client photo 0004 (film, Dropbox 'Tarmac Motors Website Assets'), resized to 2400px, metadata stripped",
+  "edit": "AI edit limited to the licence plate area: the plate and its holder were removed. Only that rectangle (about 160 x 90 px at 2400px) was taken from the edit and placed into the untouched original, aligned to the pixel with a 2.5px soft edge. Everything else is the client's photograph as shot.",
+  "model": "fal-ai/nano-banana-pro/edit",
+  "date": "2026-12-03",
+  "request_id": "01a23d49-5d8b-7653-b7df-24097ab5eaa3",
+  "prompt": "Remove the license plate and its holder from the rear of the orange Porsche 914. Where the plate was, show the car's own bare rear panel and bumper as they look on a car with no plate fitted: the same orange paint and chrome bumper, continuous and clean, matching the light, grain and film colour of the photo. Change nothing else at all: same car, same badges, same grass, trees, pyramid roofs, framing, colours and film grain.",
+  "why": "Alex: Car Storage head must not repeat a photo used on the home page; this is the only unused client frame that fits. Rule: no plates on head cars, removed by a clean re-edit, never a blur."
+}

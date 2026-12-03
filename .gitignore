@@ -11,3 +11,7 @@ desktop.ini
 
 # Client originals (138 MB, photographer file names): only the web copies in v2/assets/img/client/ are published
 assets/img/from client/
+
+# Handoff package build output (the zip goes to a GitHub release, not into git)
+handoff/build/
+handoff/*.zip

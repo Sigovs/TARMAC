@@ -112,7 +112,14 @@ was stripped. Colour is the client's own; the page only quietens it a little wit
 - `client/client-hero-gullwing-drive.jpg`: source `0009` (film). A red Mercedes-Benz 300 SL Gullwing with its doors up on a modernist driveway. **Hero, slide 2** (Alex's pick). Its rear plate is visible: left as shot, never blurred.
 - `client/client-about-cadillac-fin.jpg`: source `0010` (film). The tail fin of a red 1958 Cadillac in exhaust steam, on a wet street. **About Us** (Alex's pick after rejecting the Gullwing-in-the-door, 914, BMW and track frames there).
 - `client/client-sell-bmw-e38.jpg`: source `000065860002-2` (film). A black BMW 7 Series (E38) on a lawn, shot through a steel sculpture. **Sell Your Car**, dimmed (Alex: "tone it down").
-- Not used: `0002` (914 fender detail), `0004` (914 at the pyramid-roof house), `0005` (Gullwing in a garage door), `IMG_1632` (yellow leather interior), `IMG_1770` (a 2020s 911 GT3 Cup race car: off-era, with a fence and sponsor logos; tried in About, replaced).
+- **Inner pages (V3, 2026-12-03).** Three more web copies, same treatment (2200px, or 1400px for the tall interior):
+  - `client/gen-client-storage-914-house.jpg`: source `0004` (film), 2400px. The orange Porsche 914 on the lawn of the pyramid-roof house. **Car Storage** page head. **AI-edited in one small area:** the licence plate and holder were removed with fal-ai/nano-banana-pro/edit, and only that rectangle was placed back into the untouched original (prompt and details in the `.json` beside it). No blur. Alex asked for a Storage photo that is not already on the home page; the Gullwing in the garage and the spyder at the barn (hero slide 1) were dropped for that reason. fal spend: about $0.15.
+  - **Services** page head: `site/gen-services-studio.jpg` (generated, see below). The 914 fender close-up (`0002`) was tried first and dropped: it can't hold an edge-to-edge head (Alex: "very bad compositionally"). The studio scene is no longer the background of the Services request form, which now sits on the plain raised ground.
+  - Dropped on 2026-12-03 and deleted from the web copies: `0005` (Gullwing in the garage, Storage head) and `0002` (914 fender, Services head).
+  - `client/client-about-interior.jpg`: source `IMG_1632`. Yellow leather seats and door card of a classic in hard sun. **About Us** page, beside the copy.
+  - The About page head reuses `client-about-cadillac-fin.jpg`, the Sell page head reuses `client-sell-bmw-e38.jpg`. All four page heads are full screen and edge to edge.
+- Not used: `IMG_1770` (a 2020s 911 GT3 Cup race car: off-era, with a fence and sponsor logos; tried in About, replaced).
+- No new images were generated for the inner pages (fal spend: $0).
 - On V2, `gen-hero-911-pass`, `gen-hero-supra-road`, `gen-sell-drive-in` and `gen-about-warehouse` are **no longer used**. Services (`gen-services-studio`) and Storage (`gen-storage-warehouse`) are still generated: no client photo fits them.
 
 ## Generated (synthetic) images

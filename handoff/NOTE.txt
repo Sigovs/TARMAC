@@ -1,0 +1,55 @@
+Tarmac Motors: developer handoff (3 Dec 2026)
++++
+Package (zip): https://github.com/Sigovs/TARMAC/releases/download/handoff-2026-12-03/TARMAC-Motors_handoff_2026-12-03.zip
+++++
+11 pages, dark theme, desktop and phone. Plus the design system page.
+----
+APPROVED DESIGN (approved by the client 3 Dec 2026)
+1. Home: https://sigovs.github.io/TARMAC/v3/index.html
++
+2. Inventory: https://sigovs.github.io/TARMAC/v3/inventory.html
++
+3. Vehicle page: https://sigovs.github.io/TARMAC/v3/vehicle.html?car=1995-chevrolet-corvette-pace-car
+--
+The client's one change: "Contact us for CARFAX" button on the vehicle page (opens the inquiry form with a CARFAX request; no public report link).
+----
+BUILT AFTER APPROVAL, ON THE APPROVED DESIGN SYSTEM
+----
+Same components and colours as the approved pages. Photos are the client's own (Dropbox "Tarmac Motors Website Assets").
++
+4. About Us: https://sigovs.github.io/TARMAC/v3/about.html
++
+5. Sell Your Car: https://sigovs.github.io/TARMAC/v3/sell-your-car.html
++
+6. Services: https://sigovs.github.io/TARMAC/v3/services.html
++
+7. Car Storage: https://sigovs.github.io/TARMAC/v3/car-storage.html
++
+8. Contact: https://sigovs.github.io/TARMAC/v3/contact.html
++++++
+LEGAL AND SITEMAP (footer, bottom row)
+++++
+9. Privacy Policy: https://sigovs.github.io/TARMAC/v3/privacy-policy.html
+--
+AAN master template (aanmaster2026.aandemo.com/privacy-policy), "Our dealership" replaced with Tarmac Motors. No effective date: the dealer sets it.
+++++
+10. Terms and Conditions: https://sigovs.github.io/TARMAC/v3/terms-and-conditions.html
+--
+The AAN demo has no terms page, so this is Superior Motors' text with Tarmac Motors and tarmacmotorsokc.com put in.
+++++
+11. Sitemap: https://sigovs.github.io/TARMAC/v3/sitemap.html
+++++
+Design system (reference, not linked from the site): https://sigovs.github.io/TARMAC/v3/design-system.html
+------
+MENU LINKS
+- Inventory, About Us, Sell Your Car, Services, Car Storage, Contact, phone (405) 237-9363
+- Out of the site: Google Maps directions, Instagram @tarmacmotors (handle assumed, same as TikTok), TikTok @tarmacmotors
+-----
+NOTES
++++++
+- Forms show their "sent" state and send nothing; connect them to the lead inbox (HANDOFF.md).
+- Inventory is 10 sample cars (placeholder photos and text from other dealers); replace with the live feed.
+- No financing anywhere (the dealer does none).
+- Services and Car Storage backgrounds are AI-generated placeholders; the client said no AI images, so replace them with real photos.
+- Simulated, to confirm with the client: About text, service descriptions, Sell steps, hours, storage durations, Instagram handle.
+- Photo rights for the client's photos (photographer, credit) are not confirmed yet.

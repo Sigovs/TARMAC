@@ -16,8 +16,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261202b">
-  <link rel="stylesheet" href="assets/css/ds.css?v=20261202b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203k">
+  <link rel="stylesheet" href="assets/css/ds.css?v=20261203f">
   <!-- Smooth scrolling (Lenis, pinned version). See assets/js/smooth-scroll.js -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
@@ -33,14 +33,15 @@
     </a>
 
     <nav class="nav" aria-label="Main">
+      <!-- Pages (2026-12-03). On the home page data-section also lights up the link of the section in view. -->
       <ul class="nav__list">
         <li class="nav__pill" aria-hidden="true"></li>
         <li><a href="inventory.html"><span class="roll" data-text="Inventory"><span>Inventory</span></span></a></li>
-        <li><a href="index.html#about"><span class="roll" data-text="About Us"><span>About Us</span></span></a></li>
-        <li><a href="index.html#sell"><span class="roll" data-text="Sell Your Car"><span>Sell Your Car</span></span></a></li>
-        <li><a href="index.html#services"><span class="roll" data-text="Services"><span>Services</span></span></a></li>
-        <li><a href="index.html#storage"><span class="roll" data-text="Car Storage"><span>Car Storage</span></span></a></li>
-        <li><a href="index.html#contact"><span class="roll" data-text="Contact"><span>Contact</span></span></a></li>
+        <li><a href="about.html" data-section="about"><span class="roll" data-text="About Us"><span>About Us</span></span></a></li>
+        <li><a href="sell-your-car.html" data-section="sell"><span class="roll" data-text="Sell Your Car"><span>Sell Your Car</span></span></a></li>
+        <li><a href="services.html" data-section="services"><span class="roll" data-text="Services"><span>Services</span></span></a></li>
+        <li><a href="car-storage.html" data-section="storage"><span class="roll" data-text="Car Storage"><span>Car Storage</span></span></a></li>
+        <li><a href="contact.html" data-section="contact"><span class="roll" data-text="Contact"><span>Contact</span></span></a></li>
       </ul>
     </nav>
 
@@ -67,11 +68,11 @@
   </div>
   <ul class="menu__list">
     <li><a href="inventory.html" data-menu-link>Inventory</a></li>
-    <li><a href="index.html#about" data-menu-link>About Us</a></li>
-    <li><a href="index.html#sell" data-menu-link>Sell Your Car</a></li>
-    <li><a href="index.html#services" data-menu-link>Services</a></li>
-    <li><a href="index.html#storage" data-menu-link>Car Storage</a></li>
-    <li><a href="index.html#contact" data-menu-link>Contact</a></li>
+    <li><a href="about.html" data-menu-link>About Us</a></li>
+    <li><a href="sell-your-car.html" data-menu-link>Sell Your Car</a></li>
+    <li><a href="services.html" data-menu-link>Services</a></li>
+    <li><a href="car-storage.html" data-menu-link>Car Storage</a></li>
+    <li><a href="contact.html" data-menu-link>Contact</a></li>
   </ul>
   <div class="menu__contact">
     <a class="button button--primary button--block" href="tel:+14052379363">Call (405) 237-9363</a>
@@ -211,11 +212,11 @@
     <header class="ds__intro">
       <h1 class="section-title">Design System</h1>
       <p>Tokens, components and rules of the Tarmac Motors site. Everything below is drawn with the live site stylesheet, so it is always what the pages use.</p>
-      <p class="ds__meta"><span>Stylesheet <code>assets/css/site.css?v=20261202b</code></span><span>Behaviour <code>home.js</code> · <code>vdp.js</code></span><span>Data <code>data.js</code></span></p>
+      <p class="ds__meta"><span>Stylesheet <code>assets/css/site.css?v=20261203k</code></span><span>Behaviour <code>home.js</code> · <code>vdp.js</code></span><span>Data <code>data.js</code></span></p>
     </header>
     <div class="ds__layout">
       <nav class="ds__toc" aria-label="Design system contents">
-        <a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing</a><a href="#shape">Shape</a><a href="#motion">Motion</a><a href="#icons">Icons</a><a href="#imagery">Imagery</a><a href="#components">Components</a><a href="#voice">Voice</a>
+        <a href="#principles">Principles</a><a href="#color">Color</a><a href="#type">Typography</a><a href="#space">Spacing</a><a href="#shape">Shape</a><a href="#motion">Motion</a><a href="#icons">Icons</a><a href="#imagery">Imagery</a><a href="#components">Components</a><a href="#pages">Pages</a><a href="#voice">Voice</a>
       </nav>
       <div class="ds__main">
 
@@ -414,12 +415,12 @@
           <p class="ds-classes">Classes: <code>#drawer</code> <code>.drawer__panel</code> <code>&lt;template id="tpl-…"&gt;</code> · open with <code>data-drawer="services|storage|text|share|car"</code> and <code>data-car</code></p>
         </div>
         <div class="ds-comp">
-          <div class="ds-comp__head"><h3 class="ds-h3">VDP blocks</h3><p>The right column of a car page: CARFAX in its white-on-dark logo with the tagline, and Sell Your Car in place of finance buttons. On phones the description sits above the Sell block.</p></div>
+          <div class="ds-comp__head"><h3 class="ds-h3">VDP blocks</h3><p>The right column of a car page: the “Contact us for CARFAX” button in their white-on-dark logo with the tagline (opens the enquiry drawer), and Sell Your Car in place of finance buttons. On phones the description sits above the Sell block.</p></div>
           <div class="ds-stage ds-stage--raised"><div class="ds-grid-2">
-             <div><a class="vdp__carfax" href="#components" style="margin-top:0">
+             <div><button class="vdp__carfax" type="button" style="margin-top:0">
                <span class="vdp__carfax-brand"><img class="vdp__carfax-logo" src="assets/img/brand/carfax-logo-white.svg" alt="CARFAX" width="366" height="71"><span class="vdp__carfax-tag">Vehicle History Reports</span></span>
-               <span class="vdp__carfax-text"><strong>View the report</strong><span>Accidents, owners, service</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6.5h8.5V15M17.5 6.5 7 17"/></svg>
-             </a></div>
+               <span class="vdp__carfax-text"><strong>Contact us for CARFAX</strong><span>Accidents, owners, service</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>
+             </button></div>
              <section class="vdp__sell"><h4 class="vdp__sell-title">Have a car to sell or trade?</h4><p>Put it toward this one, or let us make you an offer.</p><a class="button button--secondary button--block" href="index.html#sell">Sell Your Car</a></section>
            </div></div>
           <p class="ds-classes">Classes: <code>.vdp__carfax</code> <code>.vdp__carfax-brand</code> <code>.vdp__carfax-tag</code> <code>.vdp__sell</code></p>
@@ -463,6 +464,18 @@
         </div>
       </section>
 
+      <section class="ds-sec" id="pages" aria-labelledby="pages-title">
+        <header class="ds-sec__head"><h2 id="pages-title">Pages</h2><p>Two templates for everything after the home page (2026-12-03). Both reuse the components above; nothing new is drawn.</p></header>
+        <ul class="ds-rules">
+          <li><strong>Photo page</strong> (About Us, Sell Your Car, Services, Car Storage). A page head with one of the client’s photos, under the transparent header like the home hero. Phones: the photo on top, the title below it. Desktop: the photo is a half-bleed on the right that fades out to the left and at the bottom; the title sits on the solid ground beside it, never over the car. The focal point is set per photo with <code>--pos</code> / <code>--pos-lg</code>. The section right under the head stays on <code>--bg</code> (no seam), the next one is raised.</li>
+          <li><strong>Full-screen head</strong> (About Us, Sell Your Car, Services, Car Storage: <code>.page-hero--full</code>). The photo runs edge to edge and fills the first screen (<code>100svh</code>, capped at 1080px on desktop): it takes all the height the title doesn’t need and fades into the ground at the bottom. The title sits on the ground below the car, never over it, like the home hero.</li>
+          <li><strong>Plain page</strong> (Contact, Privacy Policy, Terms and Conditions, Sitemap). The SRP’s head: a title and an intro on the ground, then the content. Legal text runs in one readable column (46rem).</li>
+          <li><strong>Forms on pages.</strong> Sell keeps the light offer card with the steps beside it (they stay in view on desktop). Storage carries the glass form over a full-bleed photo; Services and Contact put it on the raised ground. The glass request forms use a tighter rhythm than the rest (Alex: “a little denser”), every control still at least 44px tall.</li>
+          <li><strong>Navigation.</strong> Header, menu and footer link to the pages; on the home page each link also lights up its section in view (<code>data-section</code>). Privacy Policy, Terms and Conditions and Sitemap sit in the footer’s base row.</li>
+        </ul>
+        <p class="ds-classes">Classes: <code>.page-hero</code> <code>.page-hero--full</code> <code>.page-hero__media</code> <code>.page-hero__copy</code> <code>.page-split</code> <code>.page-copy</code> <code>.page-photo</code> <code>.page-band</code> <code>.page-raised</code> <code>.page-plain</code> <code>.prose</code> <code>.sitemap</code> <code>.service-cards</code> <code>.site-footer__legal</code></p>
+      </section>
+
       <section class="ds-sec" id="voice" aria-labelledby="voice-title">
         <header class="ds-sec__head"><h2 id="voice-title">Voice and copy</h2><p>How the site talks. The source is the client: the TikTok bio, the Zoom call and Kirsten’s notes.</p></header>
         <ul class="ds-rules">
@@ -502,29 +515,35 @@
     </div>
     <div>
       <h2 class="site-footer__label">Contact</h2>
-      <p><a class="link" href="tel:+14052379363">(405) 237-9363</a><br><a class="link" href="index.html#contact">Send a message</a></p>
+      <p><a class="link" href="tel:+14052379363">(405) 237-9363</a><br><a class="link" href="contact.html">Send a message</a></p>
     </div>
     <nav aria-label="Footer">
       <h2 class="site-footer__label">Pages</h2>
       <ul class="site-footer__nav">
         <li><a class="link" href="inventory.html">Inventory</a></li>
-        <li><a class="link" href="index.html#about">About Us</a></li>
-        <li><a class="link" href="index.html#sell">Sell Your Car</a></li>
-        <li><a class="link" href="index.html#services">Services</a></li>
-        <li><a class="link" href="index.html#storage">Car Storage</a></li>
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link" href="sell-your-car.html">Sell Your Car</a></li>
+        <li><a class="link" href="services.html">Services</a></li>
+        <li><a class="link" href="car-storage.html">Car Storage</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
       </ul>
     </nav>
   </div>
   <div class="container site-footer__base">
     <p>© 2026 Tarmac Motors, LLC</p>
+    <ul class="site-footer__legal" aria-label="Legal">
+      <li><a class="link" href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a class="link" href="terms-and-conditions.html">Terms and Conditions</a></li>
+      <li><a class="link" href="sitemap.html">Sitemap</a></li>
+    </ul>
     <p>Powered by All Auto Network</p>
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261202b"></script>
-<script src="assets/js/home.js?v=20261202b"></script>
+<script src="assets/js/data.js?v=20261203k"></script>
+<script src="assets/js/home.js?v=20261203k"></script>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="assets/js/smooth-scroll.js?v=20261202b"></script>
-<script src="assets/js/ds.js?v=20261202b"></script>
+<script src="assets/js/smooth-scroll.js?v=20261203k"></script>
+<script src="assets/js/ds.js?v=20261203k"></script>
 </body>
 </html>

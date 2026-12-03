@@ -327,13 +327,16 @@
       navList.addEventListener('mouseleave', () => moveTo(null));
       navList.addEventListener('focusout', (e) => { if (!navList.contains(e.relatedTarget)) moveTo(null); });
     }
-    const hashLinks = [...navList.querySelectorAll('a')].filter((a) => a.getAttribute('href').startsWith('#'));
+    // 2026-12-03: the nav links go to the pages (about.html …); on the home page each also names its
+    // section (data-section), so the link of the section in view still lights up there.
+    const onHome = !!document.querySelector('.hero');
+    const hashLinks = onHome ? [...navList.querySelectorAll('a[data-section]')] : [];
     const clear = () => hashLinks.forEach((a) => a.removeAttribute('aria-current'));
-    const targets = hashLinks.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    const targets = hashLinks.map((a) => document.getElementById(a.dataset.section)).filter(Boolean);
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
         if (!en.isIntersecting) return;
-        const link = hashLinks.find((a) => a.getAttribute('href') === `#${en.target.id}`);
+        const link = hashLinks.find((a) => a.dataset.section === en.target.id);
         clear();
         if (link) link.setAttribute('aria-current', 'true');
       });
@@ -350,7 +353,7 @@
   const siteHeader = document.querySelector('.site-header');
   if (siteHeader) {
     document.documentElement.classList.add('js-header');
-    const overHero = !!document.querySelector('.hero');   // only the home page starts transparent
+    const overHero = !!document.querySelector('.hero, .page-hero');   // home and the photo pages start transparent
     const onScroll = () => siteHeader.classList.toggle('is-scrolled', !overHero || window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -394,9 +397,10 @@
     const titleEl = drawer.querySelector('#drawer-title');
     const quiet = window.matchMedia('(prefers-reduced-motion: reduce)');
     const TITLES = { services: 'Ask About Services', storage: 'Ask About Storage', text: 'Text to Phone', share: 'Share This Car', car: 'Ask About This Car' };
+    const ASK = { carfax: { title: 'Contact Us for CARFAX', question: (t) => `Hi, could you send me the CARFAX report for the ${t}?` } };
     let opener = null;
 
-    const fill = (car) => {
+    const fill = (car, ask) => {
       if (!car) return;
       const title = name(car);
       const url = carURL(car);
@@ -406,7 +410,7 @@
       body.querySelectorAll('[data-car-price]').forEach((el) => { el.textContent = price; });
       body.querySelectorAll('[data-car-img]').forEach((el) => { el.src = car.photos[0]; });
       body.querySelectorAll('[data-car-message]').forEach((el) => { el.textContent = msg; });
-      body.querySelectorAll('[data-car-question]').forEach((el) => { el.value = `Hi, is the ${title} still available?`; });
+      body.querySelectorAll('[data-car-question]').forEach((el) => { el.value = ask ? ask.question(title) : `Hi, is the ${title} still available?`; });
       body.querySelectorAll('[data-car-sms]').forEach((el) => { el.href = `sms:?&body=${encodeURIComponent(msg)}`; });
       body.querySelectorAll('[data-car-mailto]').forEach((el) => {
         el.href = `mailto:?subject=${encodeURIComponent(`${title} at Tarmac Motors`)}&body=${encodeURIComponent(msg)}`;
@@ -427,12 +431,13 @@
       });
     };
 
-    const render = (kind, car) => {
+    const render = (kind, car, topic) => {
       const tpl = document.getElementById(`tpl-${kind}`);
       if (!tpl) return false;
-      titleEl.textContent = TITLES[kind];
+      const ask = ASK[topic];
+      titleEl.textContent = ask ? ask.title : TITLES[kind];
       body.replaceChildren(tpl.content.cloneNode(true));
-      fill(car);
+      fill(car, ask);
       body.scrollTop = 0;
       const first = body.querySelector('input:not([type=checkbox]):not([type=radio]), textarea');
       if (first && drawer.open) first.focus({ preventScroll: true });
@@ -440,9 +445,12 @@
     };
 
     const open = (kind, car, from) => {
-      if (!render(kind, car)) return;
+      if (!render(kind, car, from && from.dataset.ask)) return;
+      // Services page: "Ask About Ceramic Coating" etc. opens the drawer with that service ticked
+      if (from && from.dataset.service) body.querySelectorAll('input[name="service"]').forEach((i) => { i.checked = i.value === from.dataset.service; });
       opener = from || null;
       drawer.showModal();
+      drawer.scrollLeft = 0;   // focus must not scroll the dialog toward the off-screen panel (see site.css)
       document.documentElement.classList.add('has-drawer');
       if (window.tarmacLenis) window.tarmacLenis.stop();
       drawer.getBoundingClientRect();   // commit the off-screen start position before sliding in
@@ -470,7 +478,7 @@
         closedByKey = false;
       };
       if (quiet.matches) { done(); return; }
-      setTimeout(done, 420);   // = --drawer-out in site.css
+      setTimeout(done, 380);   // = --drawer-out in site.css
     };
 
     document.addEventListener('click', (e) => {

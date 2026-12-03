@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Tarmac Motors</title>
+  <meta name="description" content="Privacy policy of Tarmac Motors, LLC, Oklahoma City.">
+  <meta name="theme-color" content="#101113">
+  <link rel="icon" href="assets/img/brand/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/brand/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+
+  <!-- Type: Archivo (variable width + weight) is the only typeface. The logo is an SVG.
+       Photos and listings are placeholders: see assets/img/PROVENANCE.md and assets/js/data.js. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203k">
+  <!-- Smooth scrolling (Lenis, pinned version). See assets/js/smooth-scroll.js -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+</head>
+<body class="subpage">
+
+<!-- ============ HEADER (Superior pattern: wordmark left, nav right with "/" separators) ============ -->
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="index.html" aria-label="Tarmac Motors, home">
+      <!-- Logo: the client's own (assets/img/brand/tarmac-logo.svg, from /logo/logo_tarmac.svg), 2026-12-02. -->
+      <img class="wordmark__logo" src="assets/img/brand/tarmac-logo.svg" alt="" width="852" height="463">
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <!-- Pages (2026-12-03). On the home page data-section also lights up the link of the section in view. -->
+      <ul class="nav__list">
+        <li class="nav__pill" aria-hidden="true"></li>
+        <li><a href="inventory.html"><span class="roll" data-text="Inventory"><span>Inventory</span></span></a></li>
+        <li><a href="about.html" data-section="about"><span class="roll" data-text="About Us"><span>About Us</span></span></a></li>
+        <li><a href="sell-your-car.html" data-section="sell"><span class="roll" data-text="Sell Your Car"><span>Sell Your Car</span></span></a></li>
+        <li><a href="services.html" data-section="services"><span class="roll" data-text="Services"><span>Services</span></span></a></li>
+        <li><a href="car-storage.html" data-section="storage"><span class="roll" data-text="Car Storage"><span>Car Storage</span></span></a></li>
+        <li><a href="contact.html" data-section="contact"><span class="roll" data-text="Contact"><span>Contact</span></span></a></li>
+      </ul>
+    </nav>
+
+    <a class="header-phone" href="tel:+14052379363">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4.2-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2 4.2 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+      <span class="header-phone__number">(405) 237-9363</span>
+    </a>
+
+    <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg>
+      <span>Menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile menu (native <dialog>: focus trap + Esc for free) -->
+<dialog class="menu" id="menu" aria-label="Menu" data-lenis-prevent>
+  <div class="menu__top">
+    <img class="wordmark__logo" src="assets/img/brand/tarmac-logo.svg" alt="Tarmac Motors" width="852" height="463">
+    <button class="menu-button" type="button" data-menu-close>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      <span>Close</span>
+    </button>
+  </div>
+  <ul class="menu__list">
+    <li><a href="inventory.html" data-menu-link>Inventory</a></li>
+    <li><a href="about.html" data-menu-link>About Us</a></li>
+    <li><a href="sell-your-car.html" data-menu-link>Sell Your Car</a></li>
+    <li><a href="services.html" data-menu-link>Services</a></li>
+    <li><a href="car-storage.html" data-menu-link>Car Storage</a></li>
+    <li><a href="contact.html" data-menu-link>Contact</a></li>
+  </ul>
+  <div class="menu__contact">
+    <a class="button button--primary button--block" href="tel:+14052379363">Call (405) 237-9363</a>
+    <p>8401 N Classen Blvd<br>Oklahoma City, OK 73114</p>
+  </div>
+</dialog>
+
+<!-- Side drawer (native <dialog>): Ask About Services / Ask About Storage / Text to Phone / Share.
+     One panel slides in from the right; home.js fills it from the <template>s below.
+     PREVIEW: nothing is sent. On the platform: the Ask forms post to the dealer's lead inbox,
+     "Send text" goes through AAN's SMS service and "Send email" through its mailer. -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawer-title" data-lenis-prevent>
+  <div class="drawer__panel">
+    <header class="drawer__head">
+      <h2 class="drawer__title" id="drawer-title"></h2>
+      <button class="drawer__close" type="button" data-drawer-close aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="drawer__body" data-drawer-body></div>
+  </div>
+</dialog>
+
+<template id="tpl-services">
+  <p class="drawer__lede">Through our partner shop. Pricing on request.</p>
+  <form class="form" data-preview-form data-success="Thanks, we’ll get back to you about it soon.">
+    <fieldset class="drawer__group">
+      <legend class="field__label">What are you interested in?</legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="service" value="Ceramic Coating"><span>Ceramic Coating</span></label>
+        <label class="chip"><input type="checkbox" name="service" value="Paint Protection Film"><span>Paint Protection Film</span></label>
+        <label class="chip"><input type="checkbox" name="service" value="Custom Wraps"><span>Custom Wraps</span></label>
+        <label class="chip"><input type="checkbox" name="service" value="Not sure yet"><span>Not sure yet</span></label>
+      </div>
+    </fieldset>
+    <div class="form__row">
+      <label class="field"><span class="field__label">First name</span><input name="first-name" autocomplete="given-name" required></label>
+      <label class="field"><span class="field__label">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label class="field"><span class="field__label">Your car</span><input name="vehicle" placeholder="Year, make and model"></label>
+    <label class="field"><span class="field__label">Message</span><textarea name="message" rows="3"></textarea></label>
+    <button class="button button--primary button--block" type="submit">Send request</button>
+    <p class="form__status" role="status" data-form-status></p>
+  </form>
+</template>
+
+<!-- Storage durations are SIMULATED choices: confirm what the client offers. -->
+<template id="tpl-storage">
+  <p class="drawer__lede">Room for your car between drives. Tell us about the car and we’ll come back with space and terms.</p>
+  <form class="form" data-preview-form data-success="Thanks, we’ll get back to you about space and terms.">
+    <fieldset class="drawer__group">
+      <legend class="field__label">For how long?</legend>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="term" value="A few months"><span>A few months</span></label>
+        <label class="chip"><input type="radio" name="term" value="The winter"><span>The winter</span></label>
+        <label class="chip"><input type="radio" name="term" value="Long term"><span>Long term</span></label>
+        <label class="chip"><input type="radio" name="term" value="Not sure yet"><span>Not sure yet</span></label>
+      </div>
+    </fieldset>
+    <div class="form__row">
+      <label class="field"><span class="field__label">First name</span><input name="first-name" autocomplete="given-name" required></label>
+      <label class="field"><span class="field__label">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label class="field"><span class="field__label">Your car</span><input name="vehicle" placeholder="Year, make and model"></label>
+    <label class="field"><span class="field__label">Message</span><textarea name="message" rows="3"></textarea></label>
+    <button class="button button--primary button--block" type="submit">Ask about storage</button>
+    <p class="form__status" role="status" data-form-status></p>
+  </form>
+</template>
+
+<template id="tpl-text">
+      <div class="drawer__car">
+        <img data-car-img src="" alt="" width="1600" height="1067">
+        <div><p class="drawer__car-title" data-car-title></p><p class="drawer__car-price" data-car-price></p></div>
+      </div>
+  <form class="form" data-preview-form data-success="Sent. They’ll get a text with the link to this car.">
+    <p class="drawer__lede">Send this car to someone’s phone. They get a text with the link.</p>
+    <label class="field"><span class="field__label">Their phone number</span><input name="to-phone" type="tel" autocomplete="off" required></label>
+    <label class="field"><span class="field__label">Your name <span class="field__opt">(optional)</span></span><input name="from-name" autocomplete="name"></label>
+    <div class="drawer__preview"><span class="field__label">Message</span><p data-car-message></p></div>
+    <button class="button button--primary button--block" type="submit">Send text</button>
+    <p class="form__status" role="status" data-form-status></p>
+  </form>
+  <div class="drawer__alt">
+    <p class="drawer__alt-label">Or use your phone</p>
+    <a class="button button--secondary button--block" data-car-sms href="#">Open Messages</a>
+  </div>
+</template>
+
+<template id="tpl-share">
+      <div class="drawer__car">
+        <img data-car-img src="" alt="" width="1600" height="1067">
+        <div><p class="drawer__car-title" data-car-title></p><p class="drawer__car-price" data-car-price></p></div>
+      </div>
+  <form class="form" data-preview-form data-success="Sent. They’ll get an email with the link to this car.">
+    <p class="drawer__lede">Email this car to someone.</p>
+    <label class="field"><span class="field__label">Their email</span><input name="to-email" type="email" autocomplete="off" required></label>
+    <label class="field"><span class="field__label">Your name <span class="field__opt">(optional)</span></span><input name="from-name" autocomplete="name"></label>
+    <label class="field"><span class="field__label">Note <span class="field__opt">(optional)</span></span><textarea name="note" rows="2"></textarea></label>
+    <button class="button button--primary button--block" type="submit">Send email</button>
+    <p class="form__status" role="status" data-form-status></p>
+  </form>
+  <div class="drawer__alt">
+    <p class="drawer__alt-label">Other ways to share</p>
+    <div class="drawer__options">
+      <button class="button button--secondary" type="button" data-copy-link>Copy link</button>
+      <button class="button button--secondary" type="button" data-drawer-switch="text">Text to phone</button>
+      <a class="button button--secondary" data-car-mailto href="#">Email app</a>
+      <button class="button button--secondary" type="button" data-native-share hidden>More</button>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-car">
+      <div class="drawer__car">
+        <img data-car-img src="" alt="" width="1600" height="1067">
+        <div><p class="drawer__car-title" data-car-title></p><p class="drawer__car-price" data-car-price></p></div>
+      </div>
+  <form class="form" data-preview-form data-success="Thanks, we’ll get back to you about this car soon.">
+    <div class="form__row">
+      <label class="field"><span class="field__label">First name</span><input name="first-name" autocomplete="given-name" required></label>
+      <label class="field"><span class="field__label">Phone</span><input name="phone" type="tel" autocomplete="tel" required></label>
+    </div>
+    <label class="field"><span class="field__label">Email <span class="field__opt">(optional)</span></span><input name="email" type="email" autocomplete="email"></label>
+    <label class="field"><span class="field__label">Message</span><textarea name="message" rows="3" data-car-question></textarea></label>
+    <button class="button button--primary button--block" type="submit">Send</button>
+    <p class="form__status" role="status" data-form-status></p>
+  </form>
+  <div class="drawer__alt">
+    <p class="drawer__alt-label">Or call us</p>
+    <a class="button button--secondary button--block" href="tel:+14052379363">(405) 237-9363</a>
+  </div>
+</template>
+
+<main id="top">
+  <!-- LEGAL TEXT: the All Auto Network master template (aanmaster2026.aandemo.com/privacy-policy/), with
+       "Our dealership" set to Tarmac Motors and the contact details from the intake form. The effective date is
+       left off until the dealer signs it off; AAN publishes the final text on the platform. -->
+  <section class="section page-plain" aria-labelledby="page-title">
+    <div class="container">
+      <header class="section-head"><h1 class="section-title" id="page-title">Privacy Policy</h1></header>
+      <div class="prose">
+        <p>Tarmac Motors takes your privacy seriously and is committed to safeguarding your privacy online. Because we do gather certain types of information from visitors to our sites, we have developed a privacy statement to help you understand the terms and conditions surrounding the collection and use of that information. This statement discloses the types of information we gather, how it is used, and how you can gain access to and edit any data that we’ve collected about you at any time.</p>
+        <h2>Guiding Principles</h2>
+        <p>Tarmac Motors respects the privacy of individuals who visit our Web sites, send us e-mail, or participate in features/services we offer online. Accordingly, our policy regarding online privacy has been developed using the following guiding principles:</p>
+        <p>Tarmac Motors maintains a strict “no-spam” policy. Subscribers to our e-mail services (or any other feature/service found on our Web site) will not receive unsolicited e-mail messages from us. Tarmac Motors collects information online primarily to provide our visitors with a more relevant experience on our sites. When doing so, we will make every reasonable effort to avoid excessive or irrelevant collection of data. Tarmac Motors will take reasonable physical, electronic and managerial measures to safeguard and secure any information you provide to us (e.g. data will be stored in protected databases on secured servers with restricted access). Tarmac Motors will not share any information you’ve provided to us with anyone without your consent other than to provide the service you’ve requested. At the time you register for any such service, you will be notified of, and asked to consent to, the sharing of your information with any particular third party necessary to the provision of the requested service.</p>
+        <h2>Non-Personally Identifiable Data</h2>
+        <p>Anytime you visit our Web site, we may gather certain non-personally identifiable information regarding the means you use to access our site. This information may include the type and version of your browser, your service provider, your IP address and any search engine you may have used to locate the site. We use this information to help diagnose problems with our server, administer the Web site, and compile broad statistical data. In addition, we gather certain navigational information about where you go on our Web sites. This information enables us to determine which areas of the Web sites are most frequently visited and helps us to tailor the sites to the needs and interests of our online visitors. Such information is gathered by us in the aggregate and will not be associated with a specific individual without that individual’s consent.</p>
+        <h2>Information Voluntarily Provided</h2>
+        <p>Any information you provide to us (i.e. name, e-mail address, etc.) when you enroll in one of our E-Mail Reminder Services, request information, or use any of the other interactive portions of our Web sites, is securely maintained on our Web server and internal systems. This information may be used to provide you with information you’ve requested about our company, our products and our services, or to provide you with special notices. You may opt out of receiving future communications at any time (see opt-out Procedures below). This data may also be used to tailor your experience on our sites by providing content that is relevant to your interests and geographic region.</p>
+        <h2>Information Collected from Other Sources</h2>
+        <p>To help us better understand and respond to your needs and interests, we may in the future receive information about you from other sources. We will ask any provider of such information to represent and warrant that the information has been gathered and maintained in accordance with all state and federal laws. Any such information will be maintained by us in accordance with the standards set forth in this privacy policy along with other personal information you’ve provided.</p>
+        <h2>Disclosure of Personal Information</h2>
+        <p>Tarmac Motors understands the importance of your privacy. We collect and maintain the personal information of our consumers for our use and our subsidiaries. We do not sell, rent, or trade consumer information to third parties, other than as described below, and never without your consent.</p>
+        <h2>Business Partners</h2>
+        <p>Tarmac Motors may partner with select retailers and other companies at various times to provide expanded services to our site visitors. As part of such a relationship, we may share with these companies the use of certain interactive Web site functions (i.e. the E-Mail Reminder Service). Information provided by site visitors through the use of such interactive functions may be available to both Tarmac Motors and our partners.</p>
+        <h2>Agents</h2>
+        <p>Tarmac Motors may use other companies and individuals to perform certain functions on our behalf. Examples include administering e-mail services and running special promotions. Such parties only have access to the personal information needed to perform these functions and may not use or store the information for any other purpose. Subscribers or site visitors will never receive unsolicited e-mail messages from agents working on our behalf.</p>
+        <h2>Business Transfers</h2>
+        <p>In the event that Tarmac Motors sells or transfers a particular portion of its business assets, consumer information may be one of the business assets transferred as part of the transaction. If substantially all of the assets of Tarmac Motors are acquired, consumer information may be transferred as part of the acquisition.</p>
+        <h2>Compliance with Law/Safety</h2>
+        <p>Tarmac Motors may disclose specific personal information based on a good faith belief that such disclosure is necessary to comply with or conform to the law or that such disclosure is necessary to protect the users of our Web sites, the sites themselves, or the public.</p>
+        <h2>With Consent</h2>
+        <p>Other than as set forth in this Privacy Policy, you will be notified when any personally-identifiable information about you may be shared with third parties, and you will be given the opportunity to decline to share that information.</p>
+        <h2>Use of Cookies</h2>
+        <p>Tarmac Motors may use a browser feature known as a “cookie.” Cookies are small files placed on your hard drive that assist us in providing you with a customized browsing experience. Tarmac Motors uses cookies to provide you with the convenience of not having to reenter information, such as user IDs and passwords, multiple times during your visits to our Web sites. Cookies can also be utilized to help us provide you with information targeted to your interests, based upon your prior browsing on our Web sites. The “help” section of the toolbar on most browsers will inform you on how to prevent your browser from accepting new cookies, how to have the browser notify you upon the receipt of a new cookie, or how to disable the use of cookies completely. As our Web sites have been designed to take advantage of the use of cookies. Should you configure your browser to decline their use, certain features of our Web sites may not function correctly and you may be required to re-enter any user IDs and passwords more frequently.</p>
+        <h2>Accessing Our Web Sites from Outside of the United States</h2>
+        <p>If you are visiting our Web site from a location outside of the U.S., your connection will be through and to servers located in the U.S. Any information you provide during your visit will be processed and maintained on our Web server and other internal systems located within the U.S.</p>
+        <h2>External Links</h2>
+        <p>Our Web sites contain links to other sites. Tarmac Motors is not responsible for the privacy practices or the content of such Web sites. To help ensure the protection of your privacy, we recommend that you review the privacy policy of any site you visit via a link from one of our Web sites.</p>
+        <h2>Passwords</h2>
+        <p>The personal data record created through your registration with our Web site can only be accessed with the unique password associated with that record. To protect the integrity of the information contained in this record, you should not disclose or otherwise reveal your password to third parties.</p>
+        <h2>Public Forums</h2>
+        <p>Our Web sites may make chat rooms, forums, message boards, and/or news groups available to its users at various times. Please remember that, unless otherwise stated, any information that is disclosed in these areas becomes public information and you should exercise caution when deciding to disclose your personal information in these areas.</p>
+        <h2>Opt-out Procedures</h2>
+        <p>You may always opt-out of receiving future communications from Tarmac Motors. Our sites allow users to opt-out of receiving such communications at the point where personal information is requested, or through other means as identified.</p>
+        <p>Unless you ask us not to, we may contact you via email in the future to tell you about specials, new products or services, or changes to this privacy policy.</p>
+        <h2>Contacting Us</h2>
+        <p>If you have questions concerning this Privacy Policy or the practices of these sites, you may contact us.</p>
+        <address>Tarmac Motors, LLC<br>8401 N Classen Blvd<br>Oklahoma City, OK 73114<br>
+          <a class="link" href="tel:+14052379363">(405) 237-9363</a> · <a class="link" href="contact.html">Send a message</a></address>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer fx-ambient">
+  <!-- Full-width map, black and white (CSS filter). Google Maps embed without a key: fine for the
+       preview; AAN can swap in their own map. The address is public (intake form, shown on the page). -->
+  <div class="footer-map">
+    <iframe title="Map: Tarmac Motors, 8401 N Classen Blvd, Oklahoma City" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=8401%20N%20Classen%20Blvd%2C%20Oklahoma%20City%2C%20OK%2073114&amp;z=15&amp;output=embed"></iframe>
+    <div class="footer-map__card container">
+      <div class="footer-map__chip">
+        <span class="footer-map__label">Visit</span>
+        <span class="footer-map__addr">8401 N Classen Blvd, Oklahoma City, OK 73114</span>
+        <a class="button button--primary" href="https://www.google.com/maps/search/?api=1&amp;query=8401+N+Classen+Blvd+Oklahoma+City+OK+73114" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+  </div>
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <img class="wordmark__logo wordmark__logo--large" src="assets/img/brand/tarmac-logo.svg" alt="Tarmac Motors" width="852" height="463">
+    </div>
+    <div>
+      <h2 class="site-footer__label">Visit</h2>
+      <p>8401 N Classen Blvd<br>Oklahoma City, OK 73114</p>
+    </div>
+    <div>
+      <h2 class="site-footer__label">Contact</h2>
+      <p><a class="link" href="tel:+14052379363">(405) 237-9363</a><br><a class="link" href="contact.html">Send a message</a></p>
+    </div>
+    <nav aria-label="Footer">
+      <h2 class="site-footer__label">Pages</h2>
+      <ul class="site-footer__nav">
+        <li><a class="link" href="inventory.html">Inventory</a></li>
+        <li><a class="link" href="about.html">About Us</a></li>
+        <li><a class="link" href="sell-your-car.html">Sell Your Car</a></li>
+        <li><a class="link" href="services.html">Services</a></li>
+        <li><a class="link" href="car-storage.html">Car Storage</a></li>
+        <li><a class="link" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__base">
+    <p>© 2026 Tarmac Motors, LLC</p>
+    <ul class="site-footer__legal" aria-label="Legal">
+      <li><a class="link" href="privacy-policy.html">Privacy Policy</a></li>
+      <li><a class="link" href="terms-and-conditions.html">Terms and Conditions</a></li>
+      <li><a class="link" href="sitemap.html">Sitemap</a></li>
+    </ul>
+    <p>Powered by All Auto Network</p>
+  </div>
+</footer>
+
+<script src="assets/js/data.js?v=20261203k"></script>
+<script src="assets/js/home.js?v=20261203k"></script>
+<script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script src="assets/js/smooth-scroll.js?v=20261203k"></script>
+</body>
+</html>
