@@ -214,14 +214,56 @@
       filters.addEventListener('change', syncBadge);
       syncBadge();
     }
+    // reset Year / Make / Model (each select's own change keeps its custom dropdown in sync), then one change on
+    // the fieldset so the count, the badge and the tags all follow
+    const clearFilters = () => {
+      if (!filters) return;
+      ['year', 'make'].forEach((k) => { f[k].value = 'all'; f[k].dispatchEvent(new Event('change')); });
+      fillModels(); f.model.value = 'all'; f.model.dispatchEvent(new Event('change'));
+      filters.dispatchEvent(new Event('change'));
+    };
     grid.addEventListener('click', (e) => {
       if (!e.target.closest('[data-clear]')) return;
       if (search) search.value = '';
-      ['year', 'make'].forEach((k) => { if (f[k]) { f[k].value = 'all'; f[k].dispatchEvent(new Event('change')); } });
-      if (filters) { fillModels(); f.model.value = 'all'; f.model.dispatchEvent(new Event('change')); }
+      clearFilters();
       render();
       if (search) search.focus();
     });
+
+    /* Selected-filter tags (Alex 2026-12-03): one removable tag per set filter (Year, Make, Model), and
+       "Clear all" once two or more are set. Shown on every screen size, right above the cars, so a filter
+       is never hidden (on phones the panel folds away). The keyword stays in its own field. */
+    const tagsBox = document.querySelector('[data-filter-tags]');
+    if (tagsBox && filters) {
+      const X = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7.5 7.5l9 9M16.5 7.5l-9 9"/></svg>';
+      const renderTags = () => {
+        const on = ['year', 'make', 'model'].filter((k) => val(f[k]));
+        tagsBox.hidden = !on.length;
+        tagsBox.innerHTML = on.map((k) => {
+          const v = escapeHTML(f[k].value);
+          return `<button type="button" class="filter-tag" data-tag="${k}" aria-label="Remove filter: ${v}">${v}${X}</button>`;
+        }).join('') + (on.length > 1 ? '<button type="button" class="filter-tags__clear" data-tags-clear>Clear all</button>' : '');
+      };
+      filters.addEventListener('change', renderTags);
+      renderTags();
+      tagsBox.addEventListener('click', (e) => {
+        const tag = e.target.closest('[data-tag]');
+        const byKey = e.detail === 0;   // keyboard: keep focus in the tag row
+        if (tag) {
+          const k = tag.dataset.tag;
+          f[k].value = 'all';
+          f[k].dispatchEvent(new Event('change', { bubbles: true }));   // the fieldset listener refills Model and re-renders
+        } else if (e.target.closest('[data-tags-clear]')) {
+          clearFilters();
+        } else return;
+        if (!byKey) return;
+        const next = tagsBox.querySelector('.filter-tag');
+        const toggle = document.querySelector('[data-filters-toggle]');
+        if (next) next.focus();
+        else if (toggle && toggle.offsetParent) toggle.focus();
+        else if (search) search.focus();
+      });
+    }
   }
 
   /* ---------- Save (cards and the VDP); Text to phone / Share open the drawer (below) ---------- */

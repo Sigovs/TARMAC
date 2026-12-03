@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203p">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203r">
   <!-- Smooth scrolling (Lenis, pinned version). See assets/js/smooth-scroll.js -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
@@ -260,6 +260,9 @@
             </div>
           </div>
         </div>
+
+        <!-- Selected filters as removable tags (filled by home.js; hidden while no filter is set) -->
+        <div class="finder__tags" role="group" aria-label="Selected filters" data-filter-tags hidden></div>
       </form>
 
       <ul class="car-grid" data-grid data-limit="all"></ul>
@@ -285,7 +288,7 @@
     <div class="site-footer__brand">
       <img class="wordmark__logo wordmark__logo--large" src="assets/img/brand/tarmac-logo.svg" alt="Tarmac Motors" width="852" height="463">
     </div>
-    <div>
+    <div class="site-footer__visit">
       <h2 class="site-footer__label">Visit</h2>
       <p>8401 N Classen Blvd<br>Oklahoma City, OK 73114</p>
     </div>
@@ -316,9 +319,9 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261203p"></script>
-<script src="assets/js/home.js?v=20261203p"></script>
+<script src="assets/js/data.js?v=20261203r"></script>
+<script src="assets/js/home.js?v=20261203r"></script>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="assets/js/smooth-scroll.js?v=20261203p"></script>
+<script src="assets/js/smooth-scroll.js?v=20261203r"></script>
 </body>
 </html>
