@@ -161,5 +161,5 @@ The cars are **samples**: photos and listing text come from other dealers' listi
 3. **Simulated copy:** the About paragraph, the service one-liners, the Sell step lines, the four About cards.
 4. **Hours** (shown on Contact, About and home), **storage durations and terms**, **which partner shop** does the services.
 5. **Instagram handle:** assumed to be @tarmacmotors like TikTok.
-6. **Privacy Policy:** effective date. **Terms:** the text is Superior Motors' adapted; the AAN demo has none.
+6. **Privacy Policy and Terms and Conditions are samples only: the client fills in their own text.** (Privacy is the AAN master template; Terms is Superior Motors' text adapted, the AAN demo has none.)
 7. **Logo:** the client's SVG is used as supplied.

@@ -50,6 +50,7 @@ NOTES
 - Forms show their "sent" state and send nothing; connect them to the lead inbox (HANDOFF.md).
 - Inventory is 10 sample cars (placeholder photos and text from other dealers); replace with the live feed.
 - No financing anywhere (the dealer does none).
-- Services and Car Storage backgrounds are AI-generated placeholders; the client said no AI images, so replace them with real photos.
+- AI images (the client said no AI): the Services head and the Car Storage form background are generated placeholders; replace them with real photos. The Car Storage head is the client's own 914 photo with only the licence plate removed by an AI edit.
 - Simulated, to confirm with the client: About text, service descriptions, Sell steps, hours, storage durations, Instagram handle.
 - Photo rights for the client's photos (photographer, credit) are not confirmed yet.
+- Privacy Policy and Terms and Conditions are samples only. The client fills in their own text.

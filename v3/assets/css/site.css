@@ -947,6 +947,13 @@ html.has-drawer { overflow: hidden; }
 .social__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-3); margin-bottom: var(--s-4); }
 .social__links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .social__links .button .icon { width: 18px; height: 18px; }
+/* Social links as round icon buttons (Contact page "Follow" row, Alex 2026-12-03); the name is the aria-label */
+.icon-links { display: flex; gap: 0.5rem; margin-top: calc((1lh - 44px) / 2); }   /* centres the 44px buttons on the label's line */
+.icon-links a { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line-strong); border-radius: 50%; color: var(--text);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease); }
+.icon-links a:hover { border-color: var(--text-faint); background: rgb(238 240 242 / 0.06); }
+.icon-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-links .icon { width: 20px; height: 20px; }
 
 /* Mosaic feed (Alex: a more interesting layout). Phones: 2 columns, the first tile 2x2.
    Desktop: 6 columns x 2 rows: big 2x2, wide, square, tall, square, wide. */

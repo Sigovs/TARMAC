@@ -32,7 +32,7 @@ The client approved the design and asked for the remaining pages. Every page use
 | Terms and Conditions | `terms-and-conditions.html` | The AAN demo has no terms page, so this is Superior Motors' text (also an AAN site), with Tarmac Motors and tarmacmotorsokc.com put in. |
 | Sitemap | `sitemap.html` | All pages, every car in the inventory (filled from the data), legal pages. |
 
-All three are in the footer's bottom row.
+All three are in the footer's bottom row. **Privacy Policy and Terms and Conditions are samples only: the client fills in their own text.**
 
 ## Reference only
 
