@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203m">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203o">
   <!-- Smooth scrolling (Lenis, pinned version). See assets/js/smooth-scroll.js -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 </head>
@@ -222,27 +222,42 @@
           <input type="search" name="q" placeholder="Search make, model or year" autocomplete="off" data-search>
         </label>
 
-        <!-- V2 (Kirsten 2026-11-16): Year / Make / Model filters instead of the quick-filter chips (one Year dropdown, no from/to range).
-             Options are filled by home.js from the inventory itself; Model follows the chosen Make. -->
-        <fieldset class="finder__filters" data-filters>
-          <legend class="visually-hidden">Filters</legend>
-          <label class="field"><span class="field__label">Year</span><select name="year" data-f="year"><option value="all">Any year</option></select></label>
-          <label class="field"><span class="field__label">Make</span><select name="make" data-f="make"><option value="all">Any make</option></select></label>
-          <label class="field"><span class="field__label">Model</span><select name="model" data-f="model"><option value="all">Any model</option></select></label>
-        </fieldset>
-
-        <div class="finder__meta">
+        <!-- Phones (Alex 2026-12-03): Year / Make / Model and Sort fold away under "View search filters"; the keyword
+             search and the count stay in view. From 768px the bar and the panel are display: contents, so the
+             layout is the same as before. home.js adds .finder--collapsible; without it everything is shown. -->
+        <div class="finder__bar">
+          <button class="finder__toggle" type="button" aria-expanded="false" aria-controls="finder-panel" data-filters-toggle>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+            <span data-filters-label>View search filters</span>
+            <span class="finder__badge" data-filters-badge hidden></span>
+          </button>
           <p class="finder__count" aria-live="polite" data-count></p>
-          <label class="field field--select">
-            <span class="field__label">Sort</span>
-            <select name="sort" data-sort>
-              <option value="featured">Featured</option>
-              <option value="year-desc">Year, newest first</option>
-              <option value="year-asc">Year, oldest first</option>
-              <option value="price-asc">Price, low to high</option>
-              <option value="price-desc">Price, high to low</option>
-            </select>
-          </label>
+        </div>
+
+        <div class="finder__panel" id="finder-panel">
+          <div class="finder__panel-inner">
+            <!-- V2 (Kirsten 2026-11-16): Year / Make / Model filters instead of the quick-filter chips (one Year dropdown, no from/to range).
+                 Options are filled by home.js from the inventory itself; Model follows the chosen Make. -->
+            <fieldset class="finder__filters" data-filters>
+              <legend class="visually-hidden">Filters</legend>
+              <label class="field"><span class="field__label">Year</span><select name="year" data-f="year"><option value="all">Any year</option></select></label>
+              <label class="field"><span class="field__label">Make</span><select name="make" data-f="make"><option value="all">Any make</option></select></label>
+              <label class="field"><span class="field__label">Model</span><select name="model" data-f="model"><option value="all">Any model</option></select></label>
+            </fieldset>
+
+            <div class="finder__meta">
+              <label class="field field--select">
+                <span class="field__label">Sort</span>
+                <select name="sort" data-sort>
+                  <option value="featured">Featured</option>
+                  <option value="year-desc">Year, newest first</option>
+                  <option value="year-asc">Year, oldest first</option>
+                  <option value="price-asc">Price, low to high</option>
+                  <option value="price-desc">Price, high to low</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
       </form>
 
@@ -300,9 +315,9 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261203m"></script>
-<script src="assets/js/home.js?v=20261203m"></script>
+<script src="assets/js/data.js?v=20261203o"></script>
+<script src="assets/js/home.js?v=20261203o"></script>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="assets/js/smooth-scroll.js?v=20261203m"></script>
+<script src="assets/js/smooth-scroll.js?v=20261203o"></script>
 </body>
 </html>

@@ -185,6 +185,35 @@
     if (sortSelect) sortSelect.addEventListener('change', render);
     const finder = document.querySelector('[data-finder]');
     if (finder) finder.addEventListener('submit', (e) => e.preventDefault());
+
+    /* Phones: Year / Make / Model and Sort fold under "View search filters" (Alex 2026-12-03); the keyword search
+       stays open. The badge counts the filters that are set, so a folded panel never hides an active filter.
+       From 768px the CSS shows everything and hides the toggle. */
+    const filtersToggle = document.querySelector('[data-filters-toggle]');
+    if (finder && filtersToggle && filters) {
+      const label = filtersToggle.querySelector('[data-filters-label]');
+      const badge = filtersToggle.querySelector('[data-filters-badge]');
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let settle = 0;
+      finder.classList.add('finder--collapsible');
+      const setOpen = (open) => {
+        clearTimeout(settle);
+        finder.classList.remove('is-filters-settled');
+        finder.classList.toggle('is-filters-open', open);
+        filtersToggle.setAttribute('aria-expanded', String(open));
+        label.textContent = open ? 'Hide search filters' : 'View search filters';
+        // once it has finished growing, let the custom dropdown lists spill out of the panel
+        if (open) settle = setTimeout(() => finder.classList.add('is-filters-settled'), still.matches ? 0 : 440);
+      };
+      filtersToggle.addEventListener('click', () => setOpen(filtersToggle.getAttribute('aria-expanded') !== 'true'));
+      const syncBadge = () => {
+        const n = ['year', 'make', 'model'].filter((k) => f[k] && f[k].value !== 'all').length;
+        badge.hidden = !n;
+        badge.innerHTML = n ? `${n}<span class="visually-hidden"> set</span>` : '';
+      };
+      filters.addEventListener('change', syncBadge);
+      syncBadge();
+    }
     grid.addEventListener('click', (e) => {
       if (!e.target.closest('[data-clear]')) return;
       if (search) search.value = '';
@@ -231,20 +260,68 @@
       if (heroLede && l) heroLede.textContent = l;
       return Promise.resolve();
     };
-    const show = (i) => {
+    // dir: 1 = next (the new photo settles in from the right), -1 = previous (from the left)
+    const show = async (i, dir = 1) => {
       if (busy) return;   // one change at a time: the text swap takes ~0.4 s before the next can start
       busy = true;
-      current = (i + slides.length) % slides.length;
-      slides.forEach((img, k) => {
-        img.classList.toggle('is-active', k === current);
-        if (k === current) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
-        if (k === current) img.loading = 'eager';
+      const next = (i + slides.length) % slides.length;
+      const img = slides[next];
+      img.loading = 'eager';
+      // decode first, so the photo never pops in halfway through the fade
+      if (img.decode) await img.decode().catch(() => {});
+      // start the new photo on the side it comes from, without animating there
+      img.style.transition = 'none';
+      img.style.setProperty('--dir', dir);
+      getComputedStyle(img).transform;   // commit the start position
+      img.style.transition = '';
+      current = next;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-active', k === current);
+        if (k === current) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
       });
       indexEl.textContent = pad(current + 1);
-      swapCopy(slides[current]).finally(() => { busy = false; });
+      swapCopy(img).finally(() => { busy = false; });
     };
-    heroPager.querySelector('[data-hero-prev]').addEventListener('click', () => show(current - 1));
-    heroPager.querySelector('[data-hero-next]').addEventListener('click', () => show(current + 1));
+    heroPager.querySelector('[data-hero-prev]').addEventListener('click', () => show(current - 1, -1));
+    heroPager.querySelector('[data-hero-next]').addEventListener('click', () => show(current + 1, 1));
+
+    /* Swipe / drag (Alex 2026-12-03): a horizontal drag of at least 48px changes the photo, left = next,
+       right = previous. The photo does not follow the finger; the change is the same crossfade as the
+       buttons. Vertical moves stay page scroll (touch-action: pan-y in site.css). */
+    const hero = heroSlides.closest('.hero');
+    if (hero && slides.length > 1) {
+      hero.classList.add('hero--swipe');
+      let pid = null, sx = 0, sy = 0, dragging = false, dragged = false;
+      const reset = () => { pid = null; dragging = false; hero.classList.remove('is-dragging'); };
+      hero.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || e.target.closest('a, button, input, select, textarea, label')) return;
+        pid = e.pointerId; sx = e.clientX; sy = e.clientY; dragging = false;
+      });
+      hero.addEventListener('pointermove', (e) => {
+        if (e.pointerId !== pid || dragging) return;
+        const dx = e.clientX - sx, dy = e.clientY - sy;
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          dragging = true;
+          hero.classList.add('is-dragging');
+          if (hero.setPointerCapture) hero.setPointerCapture(pid);
+          const sel = window.getSelection && window.getSelection();
+          if (sel) sel.removeAllRanges();
+        } else if (Math.abs(dy) > 12) {
+          reset();   // a vertical move: it is a scroll, not a swipe
+        }
+      });
+      hero.addEventListener('pointerup', (e) => {
+        if (e.pointerId !== pid) return;
+        const dx = e.clientX - sx;
+        if (dragging && Math.abs(dx) >= 48) { dragged = true; show(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
+        reset();
+      });
+      hero.addEventListener('pointercancel', reset);
+      heroSlides.addEventListener('dragstart', (e) => e.preventDefault());   // no native image drag ghost
+      // a drag that ends over a link or button must not click it
+      hero.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+      hero.addEventListener('pointerdown', () => { dragged = false; }, true);
+    }
     if (slides.length > 1) heroPager.hidden = false;
   }
 

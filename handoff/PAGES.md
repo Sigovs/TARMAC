@@ -10,6 +10,8 @@
 | Inventory (SRP) | `inventory.html` |
 | Vehicle (VDP) | `vehicle.html?car=…` |
 
+On phones the Inventory page keeps the keyword search open; Year, Make, Model and Sort fold under a **View search filters** button (a number on it shows how many filters are set). From 768px everything is shown as before.
+
 The client asked for one change on approval: the VDP CARFAX block is now a **"Contact us for CARFAX"** button. It opens the Ask About This Car drawer with a CARFAX request already written. There is no public report link.
 
 ## Built after approval, on the approved design system

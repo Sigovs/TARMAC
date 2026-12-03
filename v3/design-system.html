@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/site.css?v=20261203m">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203o">
   <link rel="stylesheet" href="assets/css/ds.css?v=20261203f">
   <!-- Smooth scrolling (Lenis, pinned version). See assets/js/smooth-scroll.js -->
   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
@@ -212,7 +212,7 @@
     <header class="ds__intro">
       <h1 class="section-title">Design System</h1>
       <p>Tokens, components and rules of the Tarmac Motors site. Everything below is drawn with the live site stylesheet, so it is always what the pages use.</p>
-      <p class="ds__meta"><span>Stylesheet <code>assets/css/site.css?v=20261203m</code></span><span>Behaviour <code>home.js</code> · <code>vdp.js</code></span><span>Data <code>data.js</code></span></p>
+      <p class="ds__meta"><span>Stylesheet <code>assets/css/site.css?v=20261203o</code></span><span>Behaviour <code>home.js</code> · <code>vdp.js</code></span><span>Data <code>data.js</code></span></p>
     </header>
     <div class="ds__layout">
       <nav class="ds__toc" aria-label="Design system contents">
@@ -395,7 +395,7 @@
           <p class="ds-classes">Classes: <code>.steps</code> <code>.steps__n</code> <code>.steps__t</code> <code>.steps__d</code></p>
         </div>
         <div class="ds-comp">
-          <div class="ds-comp__head"><h3 class="ds-h3">Hero pager</h3><p>Switches the hero slides by hand: never automatically. The current number takes the accent.</p></div>
+          <div class="ds-comp__head"><h3 class="ds-h3">Hero pager</h3><p>Switches the hero slides by hand: never automatically. A horizontal swipe or mouse drag on the hero (48px or more) does the same; left = next. The new photo settles in from the side it comes from. The current number takes the accent.</p></div>
           <div class="ds-stage "><div class="hero__pager" role="group" aria-label="Hero photos" data-hero-pager>
           <button type="button" class="hero__pager-btn" data-hero-prev aria-label="Previous photo"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
           <span class="hero__count" aria-live="polite"><span data-hero-index>01</span> / <span data-hero-total>02</span></span>
@@ -472,6 +472,7 @@
           <li><strong>Plain page</strong> (Contact, Privacy Policy, Terms and Conditions, Sitemap). The SRP’s head: a title and an intro on the ground, then the content. Legal text runs in one readable column (46rem).</li>
           <li><strong>Forms on pages.</strong> Sell keeps the light offer card with the steps beside it (they stay in view on desktop). Storage carries the glass form over a full-bleed photo; Services and Contact put it on the raised ground. The glass request forms use a tighter rhythm than the rest (Alex: “a little denser”), every control still at least 44px tall.</li>
           <li><strong>Navigation.</strong> Header, menu and footer link to the pages; on the home page each link also lights up its section in view (<code>data-section</code>). Privacy Policy, Terms and Conditions and Sitemap sit in the footer’s base row.</li>
+          <li><strong>Inventory filters on phones.</strong> The keyword search stays open; Year, Make, Model and Sort fold under “View search filters” (a chip-style pill beside the count, with a number for the filters that are set). The panel grows open (420 ms, no overshoot) and pushes the cars down; from 768px there is no toggle and the layout is unchanged.</li>
           <li><strong>Phone menu.</strong> Its top bar sits exactly on the header, so on open only the ground fades in (240 ms), then the links rise once, 12px, in a 35 ms stagger; on close the links fade first, then the ground. The page does not scroll behind it, the current page gets a small accent dot, and header controls take no focus on tap (a focused sticky header made the page jump). Reduced motion: instant.</li>
         </ul>
         <p class="ds-classes">Classes: <code>.page-hero</code> <code>.page-hero--full</code> <code>.page-hero__media</code> <code>.page-hero__copy</code> <code>.page-split</code> <code>.page-copy</code> <code>.page-photo</code> <code>.page-band</code> <code>.page-raised</code> <code>.page-plain</code> <code>.prose</code> <code>.sitemap</code> <code>.service-cards</code> <code>.site-footer__legal</code></p>
@@ -541,10 +542,10 @@
   </div>
 </footer>
 
-<script src="assets/js/data.js?v=20261203m"></script>
-<script src="assets/js/home.js?v=20261203m"></script>
+<script src="assets/js/data.js?v=20261203o"></script>
+<script src="assets/js/home.js?v=20261203o"></script>
 <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
-<script src="assets/js/smooth-scroll.js?v=20261203m"></script>
-<script src="assets/js/ds.js?v=20261203m"></script>
+<script src="assets/js/smooth-scroll.js?v=20261203o"></script>
+<script src="assets/js/ds.js?v=20261203o"></script>
 </body>
 </html>
