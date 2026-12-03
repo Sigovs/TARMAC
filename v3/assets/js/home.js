@@ -300,10 +300,83 @@
   if (grid) render();
 
   /* ---------- mobile menu ---------- */
+  /* The menu's top bar sits exactly where the header is, so on open the logo and the button stay put while
+     the page fades into the menu ground and the links rise once (12px, no overshoot). Close = one short fade.
+     Same mechanics as the drawer: .is-open / .is-closing, page scroll held while open, instant under reduced motion. */
   const menu = document.getElementById('menu');
-  document.querySelector('[data-menu-open]').addEventListener('click', () => menu.showModal());
-  menu.querySelector('[data-menu-close]').addEventListener('click', () => menu.close());
-  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', () => menu.close()));
+  const menuOpener = document.querySelector('[data-menu-open]');
+  const menuQuiet = window.matchMedia('(prefers-reduced-motion: reduce)');
+  menu.querySelectorAll('.menu__list li, .menu__contact').forEach((el, i) => el.style.setProperty('--i', i));
+
+  // Header controls must not take focus on tap: the header is sticky and the page has scroll-padding-top,
+  // so a focused header button counts as "hidden under the header" and Chrome scrolled the page ~430px up.
+  document.querySelector('.site-header').addEventListener('mousedown', (e) => {
+    if (e.target.closest('a, button')) e.preventDefault();
+  });
+
+  let menuTimer = 0;
+  let menuByKey = false;
+  const menuReset = () => {
+    clearTimeout(menuTimer);
+    menu.classList.remove('is-open', 'is-closing');
+    if (menu.open) menu.close();
+    document.documentElement.classList.remove('has-menu');
+    if (window.tarmacLenis) window.tarmacLenis.start();
+  };
+  const menuClose = menu.querySelector('[data-menu-close]');
+  const openMenu = (e) => {
+    if (menu.open) return;
+    // showModal() focuses Close; show its ring only to keyboard users (a tap or click has e.detail > 0)
+    if (e && e.detail > 0) {
+      menuClose.classList.add('no-ring');
+      menuClose.addEventListener('blur', () => menuClose.classList.remove('no-ring'), { once: true });
+    }
+    clearTimeout(menuTimer);
+    menu.classList.remove('is-closing');
+    menu.showModal();
+    menu.scrollTop = 0;
+    document.documentElement.classList.add('has-menu');
+    if (window.tarmacLenis) window.tarmacLenis.stop();
+    if (menuQuiet.matches) { menu.classList.add('is-open'); return; }
+    menu.getBoundingClientRect();   // commit the hidden start state before fading in
+    requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('is-open')));
+  };
+  const closeMenu = (then) => {
+    if (!menu.open || menu.classList.contains('is-closing')) return;
+    menu.classList.add('is-closing');
+    menu.classList.remove('is-open');
+    const done = () => {
+      menuReset();
+      if (menuByKey) menuOpener.focus({ preventScroll: true });
+      else menuOpener.blur();
+      menuByKey = false;
+      if (typeof then === 'function') then();
+    };
+    if (menuQuiet.matches) done();
+    else menuTimer = setTimeout(done, 300);   // = the .menu.is-closing fade in site.css (100ms delay + 200ms)
+  };
+
+  menuOpener.addEventListener('click', openMenu);
+  menuClose.addEventListener('click', () => closeMenu());
+  menuClose.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') menuByKey = true; });
+  menu.addEventListener('cancel', (e) => { e.preventDefault(); menuByKey = true; closeMenu(); });   // Esc
+  menu.querySelectorAll('[data-menu-link]').forEach((a) => a.addEventListener('click', (e) => {
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname) return;   // another page: stay open until it loads (no flash of this page)
+    e.preventDefault();                                // this page: fade out, then go to the anchor if there is one
+    closeMenu(() => {
+      const target = url.hash && document.querySelector(url.hash);
+      if (!target) return;
+      if (window.tarmacLenis) window.tarmacLenis.scrollTo(target);
+      else target.scrollIntoView({ behavior: menuQuiet.matches ? 'auto' : 'smooth' });
+    });
+  }));
+  // Back from the next page restores this one from the back/forward cache with the menu still open
+  window.addEventListener('pageshow', (e) => { if (e.persisted && menu.open) menuReset(); });
+  // Closed by the browser without our fade (a second Esc right away): still release the page
+  menu.addEventListener('close', () => { if (document.documentElement.classList.contains('has-menu')) menuReset(); });
+  // Grown past the phone layout with the menu open (rotate, resize): the header nav is back, so drop the menu
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => { if (e.matches && menu.open) menuReset(); });
 
   /* ---------- nav: "you are here" ----------
      V2: no capsule around the links (Kirsten 2026-11-16); the hover pill stays. The link of the section currently

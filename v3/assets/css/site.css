@@ -236,7 +236,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: var(--fs-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
   transition: border-color var(--t-fast) var(--ease);
 }
-.menu-button:hover { border-color: var(--text); }
+.menu-button:hover, .menu-button:active { border-color: var(--text); }
+.site-header, .menu { -webkit-tap-highlight-color: transparent; }   /* Android's grey tap box hung over the Close pill while the menu faded; the pills give their own feedback */
 
 @media (min-width: 560px) {
   .header-phone__number { display: inline; }
@@ -261,8 +262,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
   width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 var(--gutter) var(--s-4);
   background: var(--bg); color: var(--text); border: 0;
 }
-.menu::backdrop { background: rgb(0 0 0 / 0.6); }
+.menu::backdrop { background: transparent; }
 .menu[open] { display: flex; flex-direction: column; }
+/* Open: the menu ground fades in first (its top bar is the header, so nothing there moves), then the links
+   rise once, 12px, in a short stagger. Close: the links fade, then the ground. The two never overlap, so the
+   page text never shows through the links. No overshoot. Classes set by home.js. */
+.menu { overflow-y: auto; overscroll-behavior: contain; opacity: 0; }
+.menu.is-open { opacity: 1; transition: opacity 240ms cubic-bezier(0.25, 0.8, 0.3, 1); }
+.menu.is-closing { opacity: 0; transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1) 100ms; }
+.menu__list li, .menu__contact { opacity: 0; transform: translateY(12px); }
+.menu.is-open :is(.menu__list li, .menu__contact) {
+  opacity: 1; transform: none;
+  transition: opacity 420ms ease-out, transform 620ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition-delay: calc(170ms + var(--i, 0) * 35ms);
+}
+.menu.is-closing :is(.menu__list li, .menu__contact) { opacity: 0; transform: none; transition: opacity 130ms ease-in; }   /* they leave in place, no drop */
+html.has-menu { overflow: hidden; }
 .menu__top { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); border-bottom: 1px solid var(--line); }
 .menu__list { margin-top: var(--s-3); }
 .menu__list a {
@@ -271,6 +286,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   transition: color var(--t-fast) var(--ease);
 }
 .menu__list a:hover { color: var(--accent); }
+.menu__list a[aria-current="page"]::after {   /* "you are here": a small accent dot, not a stripe */
+  content: ""; width: 6px; height: 6px; margin-left: 0.75rem; border-radius: 50%; background: var(--accent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu.is-open, .menu.is-closing, .menu:is(.is-open, .is-closing) :is(.menu__list li, .menu__contact) { transition: none; }
+  .menu__list li, .menu__contact { transform: none; }
+}
 .menu__contact { margin-top: auto; padding-top: var(--s-4); display: grid; gap: var(--s-2); color: var(--text-muted); }
 
 /* ---------- side drawer (Ask / Text to Phone / Share) ----------
